@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Service Request</title>
+<script>
+function validateForm() {
+
+let name = document.forms["serviceForm"]["name"].value;
+let mobile = document.forms["serviceForm"]["mobile"].value;
+let email = document.forms["serviceForm"]["email"].value;
+let service = document.forms["serviceForm"]["service"].value;
+
+if(name == ""){
+alert("Name is required");
+return false;
+}
+
+if({10}.test(mobile)){
+alert("Mobile number must be 10 digits");
+return false;
+}
+
+let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+if(!email.match(emailPattern)){
+alert("Enter valid email");
+return false;
+}
+
+if(service == ""){
+alert("Please select service");
+return false;
+}
+
+return true;
+}
+
+function submitForm(event){
+event.preventDefault();
+
+if(!validateForm()) return;
+
+let formData = {
+name: document.getElementById("name").value,
+mobile: document.getElementById("mobile").value,
+email: document.getElementById("email").value,
+service: document.getElementById("service").value,
+message: document.getElementById("message").value
+};
+
+fetch("http://127.0.0.1:5000/submit-request",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(formData)
+})
+.then(res=>res.json())
+.then(data=>{
+alert(data.message);
+document.getElementById("serviceForm").reset();
+});
+}
+</script>
+</head>
+
+<body style="background-color: aquamarine;">
+
+<h2>Service Request Form</h2>
+
+<form id="serviceForm" name="serviceForm" onsubmit="submitForm(event)">
+
+<label>Full Name:</label><br>
+<input type="text" id="name" name="name"><br><br>
+
+<label>Mobile Number:</label><br>
+<input type="text" id="mobile" name="mobile"><br><br>
+
+<label>Email:</label><br>
+<input type="text" id="email" name="email"><br><br>
+
+<label>Service Type:</label><br>
+<select id="service" name="service">
+<option value="">Select Service</option>
+<option>PAN Card Apply</option>
+<option>Aadhaar Update</option>
+<option>Passport Apply</option>
+<option>Online Form Filling</option>
+<option>Document Printing</option>
+</select><br><br>
+
+<label>Message:</label><br>
+<textarea id="message" name="message"></textarea><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</body>
+</html>

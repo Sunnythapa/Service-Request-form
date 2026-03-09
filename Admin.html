@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<script>
+
+function loadRequests(){
+
+fetch("http://127.0.0.1:5000/requests")
+.then(res=>res.json())
+.then(data=>{
+
+let table = document.getElementById("requestTable");
+
+data.forEach(req => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML = req.id;
+row.insertCell(1).innerHTML = req.name;
+row.insertCell(2).innerHTML = req.mobile;
+row.insertCell(3).innerHTML = req.email;
+row.insertCell(4).innerHTML = req.service;
+row.insertCell(5).innerHTML = req.created_at;
+
+});
+
+});
+
+}
+
+</script>
+
+</head>
+
+<body onload="loadRequests()">
+
+<h2>Admin - Service Requests</h2>
+
+<table border="1" id="requestTable">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Email</th>
+<th>Service</th>
+<th>Date</th>
+</tr>
+
+</table>
+
+</body>
+</html>
